@@ -650,8 +650,11 @@ def render_report(groups, errors=()):
         fields = sum(" field=" in line for line in errors)
         lines.extend([f"异常涉及 {len(affected)} 条记录或模块，字段问题 {fields} 个，"
                       f"其他异常 {len(errors) - fields} 个。详见 errors.log。", ""])
+    # Keep each Chinese heading together on narrow Markdown tables.
+    headings = ("对象标识", "分类", "证据", "建议下一步")
+    header = "| " + " | ".join("&#8288;".join(title) for title in headings) + " |"
     for category in CATEGORIES:
-        lines.extend([f"## {category}", "", "| 对象标识 | 分类 | 证据 | 建议下一步 |",
+        lines.extend([f"## {category}", "", header,
                       "| --- | --- | --- | --- |"])
         for label, evidence, action in groups.get(category, []):
             if label in refs:

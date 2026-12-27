@@ -4,7 +4,7 @@
 
 我会先把运营说的“帮我批量发邀请”拆成两步。Agent 可以先整理出一份名单，告诉运营哪些人符合条件、哪些人不能发以及原因。等有权限的人核对过项目、名单和邮件内容，平台再安排发送。
 
-| 澄清问题 | 影响步骤 |
+| <img alt="澄清问题" height="24" src="https://img.shields.io/badge/%E6%BE%84%E6%B8%85%E9%97%AE%E9%A2%98-1E3A5F?style=flat-square"> | <img alt="影响步骤" height="24" src="https://img.shields.io/badge/%E5%BD%B1%E5%93%8D%E6%AD%A5%E9%AA%A4-D0D8E3?style=flat-square"> |
 | --- | --- |
 | 平台如何确定当前用户有权操作哪些品牌和项目？ | 网关识别身份，逐个核对项目归属 |
 | 运营人员在哪里确认最终名单和操作内容？ | 确定审批入口，绑定确认人、对象、内容和版本 |
@@ -13,18 +13,18 @@
 | 付费搜索和邮箱提取是否共用同一用户的配额？ | 确定预检和限流的统计范围 |
 | 报价确认前需要哪些角色审批？ | 决定谁能确认报价，以及何时可以显示已成单 |
 
-| 任务 | 产出物 | 验收条件 | 依赖 | 风险 |
+| <img alt="任务" height="24" src="https://img.shields.io/badge/%E4%BB%BB%E5%8A%A1-1E3A5F?style=flat-square"> | <img alt="产出物" height="24" src="https://img.shields.io/badge/%E4%BA%A7%E5%87%BA%E7%89%A9-D0D8E3?style=flat-square"> | <img alt="验收条件" height="24" src="https://img.shields.io/badge/%E9%AA%8C%E6%94%B6%E6%9D%A1%E4%BB%B6-D0D8E3?style=flat-square"> | <img alt="依赖" height="24" src="https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-D0D8E3?style=flat-square"> | <img alt="风险" height="24" src="https://img.shields.io/badge/%E9%A3%8E%E9%99%A9-D0D8E3?style=flat-square"> |
 | --- | --- | --- | --- | --- |
-| 定义契约 | 三个工具 Schema、输出 Schema、状态映射 | 非法字段和区间被拒、状态有证据 | 产品口径 | 平台字段变化 |
-| 权限设计 | 网关工具白名单、人工确认与权限矩阵 | 越权对象拒绝、确认绑定操作者和具体操作 | 身份服务、后台入口 | 多品牌上下文串用 |
-| Agent 接入 | CLI、fixtures、Claude Code 和 n8n 骨架 | 可离线运行，报告按类分组，异常可隔离 | 契约、稳定实体标识 | 把计划误解为执行 |
-| 验证交付 | 单测、日志、可复现报告、交付说明 | 关键边界通过，两次报告一致，日志脱敏 | fixtures 与状态码 | 模拟覆盖与生产有差异 |
+| 定&#8288;义&#8288;契&#8288;约 | 三个工具 Schema、输出 Schema、状态映射 | 非法字段和区间被拒、状态有证据 | 产品口径 | 平台字段变化 |
+| 权&#8288;限&#8288;设&#8288;计 | 网关工具白名单、人工确认与权限矩阵 | 越权对象拒绝、确认绑定操作者和具体操作 | 身份服务、后台入口 | 多品牌上下文串用 |
+| Agent&nbsp;接&#8288;入 | CLI、fixtures、Claude Code 和 n8n 骨架 | 可离线运行，报告按类分组，异常可隔离 | 契约、稳定实体标识 | 把计划误解为执行 |
+| 验&#8288;证&#8288;交&#8288;付 | 单测、日志、可复现报告、交付说明 | 关键边界通过，两次报告一致，日志脱敏 | fixtures 与状态码 | 模拟覆盖与生产有差异 |
 
-| 边界 | 操作与依据 |
+| <img alt="边界" height="24" src="https://img.shields.io/badge/%E8%BE%B9%E7%95%8C-1E3A5F?style=flat-square"> | <img alt="操作与依据" height="24" src="https://img.shields.io/badge/%E6%93%8D%E4%BD%9C%E4%B8%8E%E4%BE%9D%E6%8D%AE-D0D8E3?style=flat-square"> |
 | --- | --- |
-| 可读可建议 | 规则 1：按服务端口径筛选已有达人资料，只纳入 hasContact 为 true 的达人。规则 2：根据服务端解析结果预览邀请批次、识别跳过和重复。规则 3：根据报价线程草拟建议，确认成单后查询状态。规则 4：只读查交付追踪。 |
-| 需人确认 | 规则 1：会花积分的付费搜索或邮箱提取由人工授权，服务端做配额、余额和幂等预检。规则 2：批量发邀请由人审阅项目、人数和内容后触发服务端落库和入队。规则 3：还价、接受、拒绝及报价确认归授权品牌方，服务端校验归属、编辑开关、threadVersion 和 idempotencyKey，确认后才建立订单。规则 4：登记视频、改成本或标签、隐藏、刷新、加标签均需人确认并核验归属。 |
-| 绝对禁碰 | 规则 2：请求体邮箱不得成为收件地址，邮箱由服务端解析。规则 1：积分余额、配额和计费口径由服务端掌控，Agent 无权覆写。业务总则：Agent 无数据库凭据、服务端密钥及支付权限，不可绕过人工确认直接发送或修改数据。 |
+| 可&#8288;读&#8288;可&#8288;建&#8288;议 | 规则 1：按服务端口径筛选已有达人资料，只纳入 hasContact 为 true 的达人。规则 2：根据服务端解析结果预览邀请批次、识别跳过和重复。规则 3：根据报价线程草拟建议，确认成单后查询状态。规则 4：只读查交付追踪。 |
+| 需&#8288;人&#8288;确&#8288;认 | 规则 1：会花积分的付费搜索或邮箱提取由人工授权，服务端做配额、余额和幂等预检。规则 2：批量发邀请由人审阅项目、人数和内容后触发服务端落库和入队。规则 3：还价、接受、拒绝及报价确认归授权品牌方，服务端校验归属、编辑开关、threadVersion 和 idempotencyKey，确认后才建立订单。规则 4：登记视频、改成本或标签、隐藏、刷新、加标签均需人确认并核验归属。 |
+| 绝&#8288;对&#8288;禁&#8288;碰 | 规则 2：请求体邮箱不得成为收件地址，邮箱由服务端解析。规则 1：积分余额、配额和计费口径由服务端掌控，Agent 无权覆写。业务总则：Agent 无数据库凭据、服务端密钥及支付权限，不可绕过人工确认直接发送或修改数据。 |
 
 同步消息（150 字内）
 
@@ -129,7 +129,7 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 }
 ```
 
-| 信号 | 分类 | 动作 |
+| <img alt="信号" height="24" src="https://img.shields.io/badge/%E4%BF%A1%E5%8F%B7-1E3A5F?style=flat-square"> | <img alt="分类" height="24" src="https://img.shields.io/badge/%E5%88%86%E7%B1%BB-D0D8E3?style=flat-square"> | <img alt="动作" height="24" src="https://img.shields.io/badge/%E5%8A%A8%E4%BD%9C-D0D8E3?style=flat-square"> |
 | --- | --- | --- |
 | 429 | 成本受限 | 只读取可信 Retry-After，换算成等待秒数，按规则退避。同一获批逻辑请求用原幂等标识。 |
 | 401 / 403 | 越权拒绝 | 401 引导重新登录，403 由人员核对授权及归属，停止自动重试。 |
@@ -185,9 +185,9 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 
 **接入骨架。**
 
-| 接入 | 结构字段 |
+| <img alt="接入" height="24" src="https://img.shields.io/badge/%E6%8E%A5%E5%85%A5-1E3A5F?style=flat-square"> | <img alt="结构字段" height="24" src="https://img.shields.io/badge/%E7%BB%93%E6%9E%84%E5%AD%97%E6%AE%B5-D0D8E3?style=flat-square"> |
 | --- | --- |
-| Claude Code | Skill 的 name、description、instructions 引导先读取证据、再给计划。MCP server 配置 type=http、url，tools/list 暴露三个工具的 name、description、inputSchema，tools/call 传 name、arguments。 |
+| Claude&nbsp;Code | Skill 的 name、description、instructions 引导先读取证据、再给计划。MCP server 配置 type=http、url，tools/list 暴露三个工具的 name、description、inputSchema，tools/call 传 name、arguments。 |
 | n8n | HTTP Request 节点配置 method、url、JSON body、timeout、完整响应。经 Switch 节点按 statusCode 和 reasonCode 分流。成功分支组装报告，429 分支进入受限 Wait 后重试，401/403 转人工，节点异常走 Error Workflow 记录关联标识。 |
 
 **重试与升级。** 网关对同用户付费操作原子预检。幂等重放先查，未完成达 3 或 60 秒窗口达 30 即拒绝新请求，返回 429 和 Retry-After，避免上游调用及积分预扣。客户端编排器尊重退避并限制次数，超过阈值转人工。投递服务先落库再入队，每 15 秒最多认领 5 条，排空预算 30000ms，到期未投递按 failed/drain_budget_exceeded 进入下轮重试，空内容拒发。401/403、持续失败、版本冲突、资料矛盾和费用授权缺失转人工复核。
@@ -235,9 +235,9 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 
 顶层为对象。criteria 可省略，project 为项目对象，creators、invitationResults、threads 为对象数组。可选字段省略时不推造业务事实。文本长度按字符计，非空文本拒绝纯空白。通用 ID 长 1–128，以英文字母或数字开头，其余只允许英文字母、数字、下划线和短横线。
 
-| 组与来源 | 字段及含义 | 必填性、格式及处理 |
+| <img alt="数据来源" height="24" src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90-1E3A5F?style=flat-square"> | <img alt="字段及含义" height="24" src="https://img.shields.io/badge/%E5%AD%97%E6%AE%B5%E5%8F%8A%E5%90%AB%E4%B9%89-D0D8E3?style=flat-square"> | <img alt="校验与处理" height="24" src="https://img.shields.io/badge/%E6%A0%A1%E9%AA%8C%E4%B8%8E%E5%A4%84%E7%90%86-D0D8E3?style=flat-square"> |
 | --- | --- | --- |
-| 来源配置 | idProfile，达人标识规范 | 可选，默认 generic 用通用 ID。样例显式选 sample，达人 ID 限小写 c 加两位数字。c0A 格式错，c1、c001 长度错。非法配置暂停筛选。 |
+| 来&#8288;源&#8288;配&#8288;置 | idProfile，达人标识规范 | 可选，默认 generic 用通用 ID。样例显式选 sample，达人 ID 限小写 c 加两位数字。c0A 格式错，c1、c001 长度错。非法配置暂停筛选。 |
 | criteria，用户参数 | platform 平台、region 地区、language 语言、skinTone 肤色、gender 性别 | 均可选，文本 1–64。前三项默认 TikTok、Global、all。后两种默认值表示地区和语言不限。 |
 | criteria | followerMin、followerMax 粉丝上下限，avgViewsMin、avgViewsMax 平均播放量上下限 | 可选，非负整数，含端点。拒绝布尔值、小数和数字字符串。下限可等于上限，倒置则暂停筛选及计划。 |
 | criteria | mode 模式、aiQuery 关键词 | 默认 pro。keyword 需 1–200 字符关键词，去首尾空白后按名称做不区分大小写的包含匹配。 |
@@ -250,9 +250,9 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 | invitationResults，投递记录 | projectId、creatorId、invitationId | 前两项必填并联合核对。第三项为可选通用 ID，区分同一项目同一达人的多次邀请。相同邀请 ID 的证据冲突需核查。 |
 | invitationResults | status 状态、reason 原因 | 状态必填。queued 已入队，sent 已发送。skipped 需 no_email 或 project_expired。duplicate 需 duplicate_email、duplicate_in_request 或 already_queued_or_sent。failed 仅识别 drain_budget_exceeded，其他失败需核查。未知原文不回显。 |
 | threads，报价系统 | threadId 线程、negotiationItems 议价项、deliverables 交付项 | 通用 ID 和两个对象数组必填。重复线程标错，数组等长才能通过数量检查。 |
-| 两侧条目 | deliverableId 交付标识 | 全部省略仅核数量。任一提供则两侧全填通用 ID，各自无重复且集合一致。金额、币种和履约质量仍需人工检查。 |
+| 两&#8288;侧&#8288;条&#8288;目 | deliverableId 交付标识 | 全部省略仅核数量。任一提供则两侧全填通用 ID，各自无重复且集合一致。金额、币种和履约质量仍需人工检查。 |
 | 达人、项目、邀请、线程 | dataSource 来源、createdAt 创建、updatedAt 最近修改 | 均可选。来源文本 1–64。时间须带时区，依已知时间检查先后。来源格式合规不代表来源可靠。 |
-| 达人及邀请 | 达人的 collectedAt 采集，邀请的 queuedAt 入队、sentAt 发送 | 可选。创建 ≤ 修改 ≤ 采集，邀请按创建 ≤ 入队 ≤ 发送 ≤ 修改。允许旧数据缺时间，发送与修改缺值展示“未提供”。queued 与 sentAt 同现报冲突。 |
+| 达&#8288;人&#8288;及&#8288;邀&#8288;请 | 达人的 collectedAt 采集，邀请的 queuedAt 入队、sentAt 发送 | 可选。创建 ≤ 修改 ≤ 采集，邀请按创建 ≤ 入队 ≤ 发送 ≤ 修改。允许旧数据缺时间，发送与修改缺值展示“未提供”。queued 与 sentAt 同现报冲突。 |
 
 时间示例为 2026-12-25T08:00:00+08:00，亦可用 Z，秒后允许 1–6 位小数。比较实际时刻，不用本机运行时间回填。资料有效期、粉丝骤变和来源可信度评估留待配置可信基线、阈值及固定参考时间后验证。
 
@@ -260,7 +260,7 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 
 ### 历史证据与处理
 
-| historyStatus | 判断依据 | 处理 |
+| <img alt="历史状态" height="24" src="https://img.shields.io/badge/%E5%8E%86%E5%8F%B2%E7%8A%B6%E6%80%81-1E3A5F?style=flat-square"> | <img alt="判断依据" height="24" src="https://img.shields.io/badge/%E5%88%A4%E6%96%AD%E4%BE%9D%E6%8D%AE-D0D8E3?style=flat-square"> | <img alt="处理" height="24" src="https://img.shields.io/badge/%E5%A4%84%E7%90%86-D0D8E3?style=flat-square"> |
 | --- | --- | --- |
 | available 历史完整 | 来源声明完整且有当前项目记录或快照成员 | 结合逐行证据去重 |
 | empty 已查无记录 | 来源明确返回查无记录，列表存在且没有相反证据 | 可继续，单有空数组不足以放行 |
@@ -282,7 +282,7 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 
 [验证程序](agent_bridge/test_agent_bridge.py) 使用标准库 unittest。30 项为测试方法数量，包含子场景。未测量行或分支覆盖率。下表中的通过仅针对本地数据与模拟响应。
 
-| 需求 | 实现位置 | 验证方法 | 本地结果 | 尚未验证 |
+| <img alt="需求" height="24" src="https://img.shields.io/badge/%E9%9C%80%E6%B1%82-1E3A5F?style=flat-square"> | <img alt="实现位置" height="24" src="https://img.shields.io/badge/%E5%AE%9E%E7%8E%B0%E4%BD%8D%E7%BD%AE-D0D8E3?style=flat-square"> | <img alt="验证方法" height="24" src="https://img.shields.io/badge/%E9%AA%8C%E8%AF%81%E6%96%B9%E6%B3%95-D0D8E3?style=flat-square"> | <img alt="本地结果" height="24" src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E7%BB%93%E6%9E%9C-D0D8E3?style=flat-square"> | <img alt="尚未验证" height="24" src="https://img.shields.io/badge/%E5%B0%9A%E6%9C%AA%E9%AA%8C%E8%AF%81-D0D8E3?style=flat-square"> |
 | --- | --- | --- | --- | --- |
 | 默认筛选、关键词、闭区间及文案独立 | filter_creators、screen_results | `test_filter_defaults_strict_contact_and_order`、`test_keyword_and_inclusive_bounds`、`test_selection_independent_of_wording` | 通过 | 平台实际检索 |
 | 多字段、联系方式、指标、ID 和汇总 | creator_issues、read_creators、render_report | `test_simultaneous_field_errors`、`test_field_summary_and_contacts`、`test_metrics_even_without_filters`、`test_bad_id_does_not_break_sort` | 通过 | 真实来源分布 |
@@ -304,7 +304,7 @@ confidence 表示现有证据能在多大程度上支持分类，取值为 0 到
 
 以下为待评审的界面，数据均为示意。平台确认页独立于模型对话，由已登录用户操作。服务端校验操作者、品牌、权限和归属。模型自填 userConfirmed 不构成审批证据。
 
-| 操作 | 控制方式 |
+| <img alt="操作" height="24" src="https://img.shields.io/badge/%E6%93%8D%E4%BD%9C-1E3A5F?style=flat-square"> | <img alt="控制方式" height="24" src="https://img.shields.io/badge/%E6%8E%A7%E5%88%B6%E6%96%B9%E5%BC%8F-D0D8E3?style=flat-square"> |
 | --- | --- |
 | 普通免费查询且不含硬条件 | 可直接执行 |
 | 含任一硬性筛选条件 | 首次核对需求，再次确认实际执行值，免费查询同样适用 |
@@ -366,12 +366,12 @@ Agent 提醒核查授权期限、交付内容和缺少一条视频的补拍成�
 
 ## 附录 D · 未来接入与上线验证计划
 
-| 范围 | 计划与验收依据 |
+| <img alt="范围" height="24" src="https://img.shields.io/badge/%E8%8C%83%E5%9B%B4-1E3A5F?style=flat-square"> | <img alt="验收计划" height="24" src="https://img.shields.io/badge/%E9%AA%8C%E6%94%B6%E8%AE%A1%E5%88%92-D0D8E3?style=flat-square"> |
 | --- | --- |
-| 模型入口 | 在模型接收前检测疑似密钥和会话凭据，拦截并要求移除。日志仅记风险类型与脱敏关联号。检测存在误报和漏报，凭据仍须隔离保管。 |
+| 模&#8288;型&#8288;入&#8288;口 | 在模型接收前检测疑似密钥和会话凭据，拦截并要求移除。日志仅记风险类型与脱敏关联号。检测存在误报和漏报，凭据仍须隔离保管。 |
 | HTTPS | 将 call_tool 替换为受控网关客户端，只传白名单参数。验证短时凭据、跨品牌拒绝、超时、响应解析、状态码和对象对应关系。 |
 | n8n | 定时触发 → 运营输入产品和参数 → 按风险确认 → 固定流程筛选及生成计划 → Agent 分析并拟个性化文案 → 人工审核。异常按节点分流。 |
 | 配额 | 用同用户并发请求验证未完成 3 个、60 秒 30 次边界。验证超限请求返回 429、零扣费且无上游调用，成功请求的幂等重放复用原结果。 |
-| 异步投递 | 发送前持久化任务 ID。重启时核对服务商凭据和本地状态，结果未知转人工核实，避免盲目重发。 |
-| 故障对账 | 以可信原始记录 A 核对补录 B。按项目、达人、邀请 ID 关联，比较状态与时间。逐行标正常、重复、缺失、额外和错配，汇总差异，核对完整后恢复。 |
-| 试点与回滚 | 5–10 个品牌分批开放。收集耗时、逐行一致率、错误率与人工反馈，压测并发及超时。出现越权、重复发送或状态失真立即暂停，切回原后台，核对在途任务并回归后再开放。正文指标为拟定目标。 |
+| 异&#8288;步&#8288;投&#8288;递 | 发送前持久化任务 ID。重启时核对服务商凭据和本地状态，结果未知转人工核实，避免盲目重发。 |
+| 故&#8288;障&#8288;对&#8288;账 | 以可信原始记录 A 核对补录 B。按项目、达人、邀请 ID 关联，比较状态与时间。逐行标正常、重复、缺失、额外和错配，汇总差异，核对完整后恢复。 |
+| 试&#8288;点&#8288;与&#8288;回&#8288;滚 | 5–10 个品牌分批开放。收集耗时、逐行一致率、错误率与人工反馈，压测并发及超时。出现越权、重复发送或状态失真立即暂停，切回原后台，核对在途任务并回归后再开放。正文指标为拟定目标。 |

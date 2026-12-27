@@ -41,7 +41,7 @@ python -B agent_bridge/agent_bridge.py --fixtures agent_bridge/fixtures/fixtures
 在 PowerShell 中实测主程序和测试，核对了名单、异常原因和测试结果。以下保留生成提交副本时的输出摘录。测试耗时会随运行环境变化。
 
 ```text
-Ran 30 tests in 0.337s
+Ran 30 tests in 0.359s
 
 OK
 report.md and errors.log written; 4 error(s)
@@ -50,7 +50,7 @@ report.md and errors.log written; 4 error(s)
 
 两次默认输出的 SHA256 一致。
 
-- report.md `61CC5864BC04B6D6EBFFC35D5462D2F398C9AE298B4A5C08DB9E8F758A8D93BC`
+- report.md `A50EDC685EA3189C81F85A5D6557FDC9934CA21CB213DD9DB06EA8D823B15903`
 - errors.log `8C0711399F158BA2F5BC3CBCB15D0ED4F2BD49C6C8BD26B3A42E75E0C79B4393`
 
 ```text
