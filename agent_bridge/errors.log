@@ -1,0 +1,4 @@
+creators[3] INVALID_TYPE field=hasContact ref=R001
+creators[4] MISSING_FIELD field=region ref=R002
+creators[4] MISSING_FIELD field=follower ref=R002
+threads[1] COUNT_MISMATCH field=negotiationItems ref=R003

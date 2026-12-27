@@ -1,0 +1,132 @@
+{
+  "idProfile": "sample",
+  "criteria": {
+    "region": "US",
+    "followerMin": 1000
+  },
+  "creators": [
+    {
+      "creatorId": "c02",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": true,
+      "follower": 4000,
+      "resolvedEmail": "same@example.invalid"
+    },
+    {
+      "creatorId": "c01",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": true,
+      "follower": 3000,
+      "resolvedEmail": "Same@example.invalid",
+      "name": "Mira",
+      "language": "en",
+      "avgViews": 1500,
+      "skinTone": "medium",
+      "gender": "female",
+      "dataSource": "fixture",
+      "createdAt": "2026-12-20T08:00:00Z",
+      "updatedAt": "2026-12-24T07:00:00Z",
+      "collectedAt": "2026-12-25T08:00:00Z"
+    },
+    {
+      "creatorId": "c03",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": true,
+      "follower": 2100
+    },
+    {
+      "creatorId": "c04",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": 1,
+      "follower": 5000
+    },
+    {
+      "creatorId": "c05",
+      "platform": "TikTok",
+      "hasContact": true
+    },
+    {
+      "creatorId": "c07",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": true,
+      "follower": 2300,
+      "resolvedEmail": "seven@example.invalid"
+    }
+  ],
+  "project": {
+    "projectId": "p01",
+    "expired": false,
+    "projectName": "北美防晒合作",
+    "historyStatus": "available",
+    "dataSource": "fixture",
+    "createdAt": "2026-12-20T08:00:00Z",
+    "updatedAt": "2026-12-25T09:00:00Z"
+  },
+  "threads": [
+    {
+      "threadId": "t01",
+      "negotiationItems": [
+        {
+          "deliverableId": "d01"
+        }
+      ],
+      "deliverables": [
+        {
+          "deliverableId": "d01"
+        }
+      ]
+    },
+    {
+      "threadId": "t02",
+      "negotiationItems": [],
+      "deliverables": [
+        {}
+      ]
+    }
+  ],
+  "invitationResults": [
+    {
+      "invitationId": "i01",
+      "projectId": "p02",
+      "creatorId": "c01",
+      "status": "queued",
+      "queuedAt": "2026-12-25T08:00:00+08:00",
+      "updatedAt": "2026-12-25T08:00:10+08:00"
+    },
+    {
+      "invitationId": "i02",
+      "projectId": "p02",
+      "creatorId": "c02",
+      "status": "duplicate",
+      "reason": "duplicate_email"
+    },
+    {
+      "invitationId": "i03",
+      "projectId": "p02",
+      "creatorId": "c03",
+      "status": "skipped",
+      "reason": "no_email"
+    },
+    {
+      "invitationId": "i04",
+      "projectId": "p01",
+      "creatorId": "c06",
+      "status": "failed",
+      "reason": "drain_budget_exceeded"
+    },
+    {
+      "invitationId": "i05",
+      "projectId": "p01",
+      "creatorId": "c07",
+      "status": "sent",
+      "queuedAt": "2026-12-24T08:10:00Z",
+      "sentAt": "2026-12-24T08:11:00Z",
+      "updatedAt": "2026-12-24T08:11:30Z"
+    }
+  ]
+}
